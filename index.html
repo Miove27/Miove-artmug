@@ -10,7 +10,7 @@
 <!-- =====================================================================
      Miove · Live2D 리깅 상세페이지 (깃허브 페이지스에 올려서 아트머그에 iframe으로 넣는 용)
      ▸ 이미지/움짤: 이 파일과 같은 곳에 아래 이름으로 올리면 자동으로 들어가요 (확장자까지 똑같이)
-       profile.png · model1.png
+       profile.png · model1.png · model2.png · work_black.gif
        얼굴 각도  face_x.gif  face_y.gif  face_all.gif (염소)  face_lab.gif (연구원, 맨 위 큰 칸)
                  face_lina.gif  face_lina_x.gif  face_lina_y.gif (리나레이나 전체/X/Y)
        눈동자    eye_goat.gif (염소)  eye_lina.gif (리나레이나)  eye_lab.gif (연구원)
@@ -27,9 +27,9 @@
 
 <style>
 #mv{--sky:#84b6f4;--sky-d:#4d82bc;--sky-l:#c4dafa;--sky-ll:#eef4fd;--yel:#fff6cf;--yel-d:#f6d965;--yel-l:#fffcee;--pink:#f27ba5;--ink:#27384d;--sub:#66788c;--mute:#9aa9b8;--line:#c4dafa;--white:#fff;
-  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.7;background:linear-gradient(180deg,#eef4fd 0%,#fffdf3 100%);padding:40px 16px 80px;box-sizing:border-box;word-break:keep-all;max-width:1180px;margin:0 auto;min-height:100vh;}
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.7;background:linear-gradient(180deg,#eef4fd 0%,#fffdf3 100%);padding:40px 16px 80px;box-sizing:border-box;word-break:keep-all;margin:0 auto;min-height:100vh;}
 #mv *,#mv *::before,#mv *::after{box-sizing:border-box;}
-#mv .mv-wrap{max-width:900px;margin:0 auto;}
+#mv .mv-wrap{max-width:1040px;margin:0 auto;}
 #mv .mv-card{background:var(--white);border-radius:28px;padding:36px 32px;margin-bottom:28px;box-shadow:0 8px 28px rgba(77,130,188,.13);}
 #mv .mv-h{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;margin:0 0 6px;}
 #mv .mv-h::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent);margin-left:8px;}
@@ -199,6 +199,7 @@
 #mv .mv-item .info{padding:14px 16px;text-align:center;}
 #mv .mv-item .nm{font-size:15px;font-weight:800;}
 #mv .mv-item .pr{font-size:20px;font-weight:900;color:var(--sky-d);}
+#mv .mv-item .pr small{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--sub);}
 #mv .mv-item.sold .ph::after{content:"SOLD OUT";position:absolute;inset:0;background:rgba(39,56,77,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;letter-spacing:2px;}
 #mv .mv-item.sold .bdg{display:none;}
 #mv .mv-buy{margin-top:18px;text-align:center;background:var(--yel-l);border:1px dashed var(--yel-d);border-radius:16px;padding:14px;font-size:14px;}
@@ -350,7 +351,7 @@
 @media (prefers-reduced-motion:reduce){.mv-bloom{display:none}}
 
 /* 책갈피 네비 */
-#mv-nav{position:fixed;right:max(10px, calc(50vw - 450px - 152px));top:50%;transform:translateY(-50%);z-index:9999;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
+#mv-nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:9999;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;}
 #mv-nav .box{box-sizing:border-box;background:rgba(255,255,255,.96);border:1px solid #c4dafa;border-radius:20px;padding:10px;box-shadow:0 8px 28px rgba(77,130,188,.2);width:124px;}
 #mv-nav .logo{font-weight:900;font-size:17px;color:#27384d;padding:2px 8px 0;letter-spacing:1px;}
 #mv-nav .logo small{display:block;font-size:10px;color:#84b6f4;letter-spacing:2px;margin-bottom:6px;}
@@ -364,9 +365,9 @@
 #mv-nav .top{display:block;width:100%;margin-bottom:8px;border:1px solid #c4dafa;background:#fffcee;border-radius:12px;padding:6px;font:inherit;font-size:12px;font-weight:700;color:#27384d;cursor:pointer;}
 #mv-nav .tg{display:none;}
 /* 아트머그 안(iframe)에서는 스크립트가 보이는 화면 위치를 계산해서 옮겨요 */
-#mv-nav.framed{position:absolute;right:max(8px, calc(50% - 450px - 132px));transform:none;bottom:auto;transition:top .35s ease;}
+#mv-nav.framed{position:absolute;right:20px;transform:none;bottom:auto;transition:top .35s ease;}
 
-@media (max-width:1170px){
+@media (max-width:1359px){
   #mv-nav{top:auto;bottom:18px;transform:none;}
   #mv-nav.framed{right:14px;bottom:auto;}
   #mv-nav .tg{display:flex;width:52px;height:52px;margin-left:auto;border-radius:50%;border:0;background:#84b6f4;color:#27384d;font-size:22px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(77,130,188,.4);}
@@ -505,6 +506,19 @@
 #mv .mv-wk .ac .v{background:var(--sky-ll);color:var(--sky-d);}
 #mv .mv-wk .ac .v[disabled]{opacity:.55;cursor:default;}
 #mv .mv-wk .ac .q{background:var(--ink);color:#fff;}
+/* 작업 모델: 좌우 슬라이드 (카드 크기는 그대로, 한 화면에 3개) */
+#mv .mv-wslide{position:relative;}
+#mv .mv-works{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 16px;margin:0 -4px;scroll-padding-left:4px;scrollbar-width:thin;scrollbar-color:var(--sky-l) transparent;-webkit-overflow-scrolling:touch;}
+#mv .mv-works::-webkit-scrollbar{height:6px;}
+#mv .mv-works::-webkit-scrollbar-thumb{background:var(--sky-l);border-radius:99px;}
+#mv .mv-wk{scroll-snap-align:start;}
+#mv .mv-works .mv-wk.new{box-shadow:0 3px 10px rgba(242,123,165,.18);}
+#mv .mv-warr{position:absolute;top:calc(50% - 30px);width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--sky-d);font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(77,130,188,.28);z-index:2;display:flex;align-items:center;justify-content:center;transition:opacity .2s;}
+#mv .mv-warr.pv{left:-14px;} #mv .mv-warr.nx{right:-14px;}
+#mv .mv-warr[disabled]{opacity:0;pointer-events:none;}
+#mv .mv-wdots{display:flex;justify-content:center;gap:6px;margin-top:4px;}
+#mv .mv-wdots i{width:7px;height:7px;border-radius:50%;background:var(--sky-l);transition:all .2s;}
+#mv .mv-wdots i.on{width:20px;border-radius:99px;background:var(--sky-d);}
 
 /* ③ 리깅 디테일 탭 */
 #mv .mv-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:10px;border:1.5px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 6px 16px rgba(77,130,188,.08);margin:6px 0 18px;}
@@ -597,7 +611,8 @@
   #mv .mv-who .mv-name{font-size:32px;}
   #mv .mv-hcopy{font-size:18px;}
   #mv .mv-cta{width:100%;justify-content:center;}
-  #mv .mv-works{grid-template-columns:1fr;max-width:420px;margin:0 auto;}
+  #mv .mv-works{grid-auto-columns:86%;gap:12px;max-width:none;}
+  #mv .mv-warr{display:none;}
   #mv .mv-tabs{gap:6px;padding:8px;}
   #mv .mv-tabs button{padding:8px 12px;font-size:13px;}
   #mv .mv-duo{gap:28px;}
@@ -615,7 +630,7 @@
 
   <!-- ============ ① 첫 화면 ============ -->
   <section class="mv-card mv-hero" id="mv-intro">
-    <div class="mv-hvid"><div class="mv-video"><iframe src="https://www.youtube.com/embed/itdtQLT0Pis?enablejsapi=1" title="Miove Live2D 대표 쇼케이스" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+    <div class="mv-hvid"><div class="mv-video"><iframe src="https://www.youtube.com/embed/k4rRAs5gtJ8?enablejsapi=1" title="Miove Live2D 대표 쇼케이스" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
     <div class="mv-hinfo">
       <div class="mv-who"><div class="mv-avatar"><img src="profile.png" alt="Miove 프로필"></div><div><small>LIVE2D RIGGER</small><div class="mv-name">Miove</div></div></div>
       <p class="mv-hcopy">“어느 각도에서 멈춰도,<br>일러스트 그대로의 퀄리티”</p>
@@ -629,9 +644,15 @@
   <section class="mv-card" id="mv-works">
     <h2 class="mv-h">작업한 모델</h2>
     <p class="mv-desc">▶ 영상을 누르면 쇼케이스가 열리고, "이 범위로 견적"을 누르면 신청 양식에 범위가 자동으로 선택돼요.</p>
+    <div class="mv-wslide">
+    <button type="button" class="mv-warr pv" aria-label="이전 모델">‹</button>
     <div class="mv-works">
-      <div class="mv-wk new" data-name="Miove(SD.ver)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="1LakRllg0bE">
-        <div class="ph"><img src="work_sd.gif" alt="SD 미오브"><span class="tg">SD</span><span class="nw">NEW</span></div>
+      <div class="mv-wk new" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
+        <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span><span class="nw">NEW</span></div>
+        <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+      </div>
+      <div class="mv-wk" data-name="Miove(SD.ver)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="1LakRllg0bE">
+        <div class="ph"><img src="work_sd.gif" alt="SD 미오브"><span class="tg">SD</span></div>
         <div class="b"><div class="nm">Miove(SD.ver)</div><div class="pr">SD <b>20만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
       </div>
       <div class="mv-wk" data-name="리나 레이나 님" data-scope="halfplus" data-tag="반신" data-price="반신 <b>42만원~</b>" data-video="itdtQLT0Pis">
@@ -643,6 +664,9 @@
         <div class="b"><div class="nm">염소 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
       </div>
     </div>
+    <button type="button" class="mv-warr nx" aria-label="다음 모델">›</button>
+    </div>
+    <div class="mv-wdots" aria-hidden="true"></div>
   </section>
 
 
@@ -773,6 +797,7 @@
     <p class="mv-desc">바로 사용 가능한 리깅 완성 모델이에요.</p>
     <div class="mv-sale">
       <div class="mv-item"><div class="ph"><img src="model1.png" alt="판매 모델 염소 소녀"><span class="bdg">판매 중</span></div><div class="info"><div class="nm">염소 소녀</div><div class="pr">1,400,000원</div></div></div>
+      <div class="mv-item"><div class="ph"><img src="model2.png" alt="판매 모델 검은 머리 소녀"><span class="bdg">판매 중</span></div><div class="info"><div class="nm">검은 머리 소녀</div><div class="pr">850,000원<small>저작권 포함 1,000,000원</small></div></div></div>
     </div>
     <div class="mv-buy">💌 <b>구매를 희망하시면 문의 남겨주세요!</b> 원하시는 모델 이름을 함께 적어주시면 빠르게 안내드릴게요.</div>
   </section>
@@ -1302,6 +1327,25 @@
   });
   render();
 
+
+  /* 작업한 모델 좌우 슬라이드 */
+  (function(){
+    var box=$('.mv-works'), pv=$('.mv-warr.pv'), nx=$('.mv-warr.nx'), dots=$('.mv-wdots'); if(!box) return;
+    var cards=$$('.mv-wk');
+    var step=function(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : box.clientWidth; };
+    var pages=function(){ var per=Math.max(1,Math.round(box.clientWidth/step())); return Math.max(1,cards.length-per+1); };
+    var upd=function(){
+      var max=box.scrollWidth-box.clientWidth, x=box.scrollLeft;
+      if(pv) pv.disabled=x<=4; if(nx) nx.disabled=x>=max-4;
+      var n=pages(), cur=Math.min(n-1,Math.round(x/step()));
+      if(dots.children.length!==n){ dots.innerHTML=''; for(var i=0;i<n;i++) dots.appendChild(document.createElement('i')); }
+      dots.style.display=n>1?'':'none';
+      Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur);});
+    };
+    if(pv) pv.addEventListener('click',function(){ box.scrollBy({left:-step(),behavior:'smooth'}); });
+    if(nx) nx.addEventListener('click',function(){ box.scrollBy({left:step(),behavior:'smooth'}); });
+    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  })();
   /* 페이지 안 이동 (견적 내보기 · 이 범위로 견적) */
   var goTo=function(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
   var pickScope=function(sc){
@@ -1415,7 +1459,7 @@
     var links=Array.prototype.slice.call(nav.querySelectorAll('a[data-go]'));
     var secs=links.map(function(a){return document.getElementById(a.getAttribute('data-go'));}).filter(Boolean);
     var vis={top:0,h:window.innerHeight};
-    var compact=function(){return window.matchMedia('(max-width:1170px)').matches;};
+    var compact=function(){return window.matchMedia('(max-width:1359px)').matches;};
     /* 예상 견적 박스: 보이는 화면을 따라 신청 양식 안에서 같이 내려오기 */
     var sum=root.querySelector('.mv-sum'), form=root.querySelector('.mv-form');
     var followSum=function(){
