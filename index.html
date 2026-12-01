@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miove · Live2D Rigging</title>
-<style>html,body{margin:0;padding:0;background:#fff;}</style>
+<style data-page-only>html,body{margin:0;padding:0;background:#fff;}</style>
 </head>
 <body>
 <!-- =====================================================================
@@ -29,6 +29,9 @@
 #mv{--sky:#84b6f4;--sky-d:#4d82bc;--sky-l:#c4dafa;--sky-ll:#eef4fd;--yel:#fff6cf;--yel-d:#f6d965;--yel-l:#fffcee;--pink:#f27ba5;--ink:#27384d;--sub:#66788c;--mute:#9aa9b8;--line:#c4dafa;--white:#fff;
   font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.7;background:linear-gradient(180deg,#eef4fd 0%,#fffdf3 100%);padding:40px 16px 80px;box-sizing:border-box;word-break:keep-all;margin:0 auto;min-height:100vh;}
 #mv *,#mv *::before,#mv *::after{box-sizing:border-box;}
+/* 아트머그에 직접 넣었을 때 아트머그 기본 글꼴·가운데 정렬이 섞이지 않게 */
+#mv,#mv-nav,.mv-modal{text-align:left;letter-spacing:normal;font-size:16px;}
+#mv h1,#mv h2,#mv h3,#mv p{letter-spacing:normal;}
 #mv .mv-wrap{max-width:1040px;margin:0 auto;}
 #mv .mv-card{background:var(--white);border-radius:28px;padding:36px 32px;margin-bottom:28px;box-shadow:0 8px 28px rgba(77,130,188,.13);}
 #mv .mv-h{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;margin:0 0 6px;}
@@ -368,14 +371,15 @@
 #mv-nav.framed{position:absolute;right:20px;transform:none;bottom:auto;transition:top .35s ease;}
 
 /* 목차가 들어갈 오른쪽 자리 비워두기 (아트머그 본문 칸 안에서도 안 잘리게) */
-@media (min-width:1100px){ #mv{padding-right:176px;} }
-@media (max-width:1099px){
-  #mv-nav{top:auto;bottom:18px;transform:none;}
-  #mv-nav.framed{right:14px;bottom:auto;}
-  #mv-nav .tg{display:flex;width:52px;height:52px;margin-left:auto;border-radius:50%;border:0;background:#84b6f4;color:#27384d;font-size:22px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(77,130,188,.4);}
-  #mv-nav .box{display:none;margin-bottom:10px;}
-  #mv-nav.open .box{display:block;}
-}
+@media (min-width:1100px){ html.mv-inframe #mv{padding-right:176px;} }
+/* 좁은 화면에서는 ☰ 버튼으로 (스크립트가 compact 를 붙여요) */
+  #mv-nav.compact{top:auto;bottom:18px;transform:none;}
+  #mv-nav.framed.compact{right:14px;bottom:auto;}
+  #mv-nav.away{opacity:0;pointer-events:none;}
+  #mv-nav{transition:opacity .25s;}
+  #mv-nav.compact .tg{display:flex;width:52px;height:52px;margin-left:auto;border-radius:50%;border:0;background:#84b6f4;color:#27384d;font-size:22px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(77,130,188,.4);}
+  #mv-nav.compact .box{display:none;margin-bottom:10px;}
+  #mv-nav.compact.open .box{display:block;}
 @media (max-width:760px){
   #mv .mv-track>.mv-gif,#mv .mv-track.c4>.mv-gif{flex-basis:calc((100% - 14px) / 2);}
   #mv .mv-subbox .mv-slider{padding:14px 12px;}
@@ -1456,12 +1460,18 @@
   if(nav){
     if(nav.parentNode!==document.body) document.body.appendChild(nav);
     var framed=false; try{ framed = window.self!==window.top; }catch(e){ framed=true; }
-    if(framed) nav.classList.add('framed');
+    if(framed){ nav.classList.add('framed'); document.documentElement.classList.add('mv-inframe'); }
     FRAMED=framed;
     var links=Array.prototype.slice.call(nav.querySelectorAll('a[data-go]'));
     var secs=links.map(function(a){return document.getElementById(a.getAttribute('data-go'));}).filter(Boolean);
     var vis={top:0,h:window.innerHeight};
-    var compact=function(){return window.matchMedia('(max-width:1099px)').matches;};
+    var setCompact=function(){
+      // iframe 안: 화면이 1100px 보다 좁으면 ☰ / 아트머그에 직접 넣었을 때: 본문 오른쪽 빈 공간이 모자라면 ☰
+      var c = framed ? window.innerWidth<1100 : (window.innerWidth - root.getBoundingClientRect().right) < 168;
+      nav.classList.toggle('compact', c);
+    };
+    var compact=function(){ return nav.classList.contains('compact'); };
+    setCompact(); window.addEventListener('resize',setCompact);
     /* 예상 견적 박스: 보이는 화면을 따라 신청 양식 안에서 같이 내려오기 */
     var sum=root.querySelector('.mv-sum'), form=root.querySelector('.mv-form');
     var followSum=function(){
@@ -1507,7 +1517,11 @@
       build();
       if('ResizeObserver' in window){ var rt; new ResizeObserver(function(){ clearTimeout(rt); rt=setTimeout(build,150); }).observe(root); }
     } else {
-      var upd=function(){ vis={top:window.scrollY,h:window.innerHeight}; layout(); };
+      var upd=function(){
+        vis={top:window.scrollY,h:window.innerHeight};
+        var rr=root.getBoundingClientRect(); nav.classList.toggle('away', rr.top>window.innerHeight*0.6 || rr.bottom<window.innerHeight*0.4);
+        layout();
+      };
       window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
     }
     var go=function(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); nav.classList.remove('open'); setTimeout(layout,50); };
