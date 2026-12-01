@@ -27,8 +27,13 @@
 
 <style>
 #mv{--sky:#84b6f4;--sky-d:#4d82bc;--sky-l:#c4dafa;--sky-ll:#eef4fd;--yel:#fff6cf;--yel-d:#f6d965;--yel-l:#fffcee;--pink:#f27ba5;--ink:#27384d;--sub:#66788c;--mute:#9aa9b8;--line:#c4dafa;--white:#fff;
-  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.7;background:linear-gradient(180deg,#eef4fd 0%,#fffdf3 100%);padding:40px 16px 80px;box-sizing:border-box;word-break:keep-all;margin:0 auto;min-height:100vh;}
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);line-height:1.7;background:transparent;position:relative;isolation:isolate;padding:40px 16px 80px;box-sizing:border-box;word-break:keep-all;margin:0 auto;min-height:100vh;}
 #mv *,#mv *::before,#mv *::after{box-sizing:border-box;}
+/* 배경: 양옆·위아래 경계를 흐리게 (아트머그 흰 배경에 자연스럽게 녹아들도록) */
+#mv::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#eef4fd 0%,#fffdf3 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%),linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 160px),transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%),linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 160px),transparent 100%);mask-composite:intersect;}
+@media (max-width:760px){ #mv::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 calc(100% - 120px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 calc(100% - 120px),transparent 100%);} }
 /* 아트머그에 직접 넣었을 때 아트머그 기본 글꼴·가운데 정렬이 섞이지 않게 */
 #mv,#mv-nav,.mv-modal{text-align:left;letter-spacing:normal;font-size:16px;}
 #mv h1,#mv h2,#mv h3,#mv p{letter-spacing:normal;}
@@ -636,7 +641,7 @@
 
   <!-- ============ ① 첫 화면 ============ -->
   <section class="mv-card mv-hero" id="mv-intro">
-    <div class="mv-hvid"><div class="mv-video"><iframe src="https://www.youtube.com/embed/k4rRAs5gtJ8?enablejsapi=1" title="Miove Live2D 대표 쇼케이스" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+    <div class="mv-hvid"><div class="mv-video"><iframe src="https://www.youtube.com/embed/1LakRllg0bE?enablejsapi=1" title="Miove Live2D 대표 쇼케이스" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
     <div class="mv-hinfo">
       <div class="mv-who"><div class="mv-avatar"><img src="profile.png" alt="Miove 프로필"></div><div><small>LIVE2D RIGGER</small><div class="mv-name">Miove</div></div></div>
       <p class="mv-hcopy">“어느 각도에서 멈춰도,<br>일러스트 그대로의 퀄리티”</p>
