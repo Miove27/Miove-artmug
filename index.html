@@ -367,7 +367,9 @@
 /* 아트머그 안(iframe)에서는 스크립트가 보이는 화면 위치를 계산해서 옮겨요 */
 #mv-nav.framed{position:absolute;right:20px;transform:none;bottom:auto;transition:top .35s ease;}
 
-@media (max-width:1359px){
+/* 목차가 들어갈 오른쪽 자리 비워두기 (아트머그 본문 칸 안에서도 안 잘리게) */
+@media (min-width:1100px){ #mv{padding-right:176px;} }
+@media (max-width:1099px){
   #mv-nav{top:auto;bottom:18px;transform:none;}
   #mv-nav.framed{right:14px;bottom:auto;}
   #mv-nav .tg{display:flex;width:52px;height:52px;margin-left:auto;border-radius:50%;border:0;background:#84b6f4;color:#27384d;font-size:22px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(77,130,188,.4);}
@@ -1459,7 +1461,7 @@
     var links=Array.prototype.slice.call(nav.querySelectorAll('a[data-go]'));
     var secs=links.map(function(a){return document.getElementById(a.getAttribute('data-go'));}).filter(Boolean);
     var vis={top:0,h:window.innerHeight};
-    var compact=function(){return window.matchMedia('(max-width:1359px)').matches;};
+    var compact=function(){return window.matchMedia('(max-width:1099px)').matches;};
     /* 예상 견적 박스: 보이는 화면을 따라 신청 양식 안에서 같이 내려오기 */
     var sum=root.querySelector('.mv-sum'), form=root.querySelector('.mv-form');
     var followSum=function(){
