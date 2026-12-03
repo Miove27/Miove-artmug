@@ -11,7 +11,7 @@
      Miove · Live2D 리깅 상세페이지 (깃허브 페이지스에 올려서 아트머그에 iframe으로 넣는 용)
      ▸ 이미지/움짤: 이 파일과 같은 곳에 아래 이름으로 올리면 자동으로 들어가요 (확장자까지 똑같이)
        profile.png · model1.png · model2.png · work_black.gif
-       얼굴 각도  face_x.gif  face_y.gif  face_all.gif (염소)  face_lab.gif (연구원, 맨 위 큰 칸)
+       얼굴 각도  face_all.gif  face_x.gif  face_y.gif (검은 머리 소녀 전체/X/Y)  face_lab.gif (연구원, 맨 위 큰 칸)
                  face_lina.gif  face_lina_x.gif  face_lina_y.gif (리나레이나 전체/X/Y)
        눈동자    eye_goat.gif (염소)  eye_lina.gif (리나레이나)  eye_lab.gif (연구원)
        표정      expr_tear.gif (눈물)  expr_angry.gif (화남+정색)  expr_shy.gif (부끄러움+하트눈)  expr_surprise.gif (놀람)
@@ -120,8 +120,9 @@
 #mv .mv-cal .avail .tag{background:#fff;color:var(--sky-d);}
 
 /* 영상 */
-#mv .mv-video{position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#1d2a38;}
-#mv .mv-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+#mv .mv-video{position:relative;padding-top:56.25%;height:0;border-radius:20px;overflow:hidden;background:transparent;transform:translateZ(0);}
+/* 영상을 1px씩 크게 깔아서 가장자리에 검은 줄이 안 보이게 */
+#mv .mv-video iframe{position:absolute!important;top:-1px!important;left:-1px!important;width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;max-width:none!important;border:0!important;display:block;margin:0!important;}
 
 /* 리깅 디테일 */
 #mv .mv-group{margin-top:56px;}
@@ -653,7 +654,7 @@
   <!-- ============ ② 작업한 모델 (최신순) ============ -->
   <!-- 모델 추가: mv-wk 덩어리 하나를 복사 · data-video 에 유튜브 영상 ID, data-scope 에 half(흉상)/halfplus(반신)/full(전신)/sd -->
   <section class="mv-card" id="mv-works">
-    <h2 class="mv-h">작업한 모델</h2>
+    <h2 class="mv-h">포트폴리오</h2>
     <p class="mv-desc">▶ 영상을 누르면 쇼케이스가 열리고, "이 범위로 견적"을 누르면 신청 양식에 범위가 자동으로 선택돼요.</p>
     <div class="mv-wslide">
     <button type="button" class="mv-warr pv" aria-label="이전 모델">‹</button>
@@ -1086,7 +1087,7 @@
     <button type="button" class="top" data-go="mv">▲ 맨 위로</button>
     <div class="logo">Miove<small>MENU</small></div>
     <a href="#mv-intro" data-go="mv-intro">소개</a>
-    <a href="#mv-works" data-go="mv-works">작업한 모델</a>
+    <a href="#mv-works" data-go="mv-works">포트폴리오</a>
     <a href="#mv-detail" data-go="mv-detail">리깅 디테일</a>
     <a href="#mv-sd" data-go="mv-sd">SD 리깅</a>
     <a href="#mv-sched" data-go="mv-sched">예약 현황</a>
@@ -1115,7 +1116,7 @@
     // slots = 전체 자리, booked = 찬 자리, hot:true = 진한 파란색 강조, tag = 위에 붙는 분홍 표시
     segs: [
       {span:2, pd:'11월', slots:1, booked:1},
-      {span:2, pd:'12월', tag:'🎁 이벤트 할인 중', hot:true, slots:2, booked:0},
+      {span:2, pd:'12월', slots:2, booked:2},
       {span:2, pd:'1월', slots:2, booked:0}
     ],
     base: { half:{name:'흉상', price:320000}, halfplus:{name:'반신', price:420000}, full:{name:'전신', price:640000}, sd:{name:'SD 리깅만', price:200000} },
