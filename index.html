@@ -10,7 +10,7 @@
 <!-- =====================================================================
      Miove · Live2D 리깅 상세페이지 (깃허브 페이지스에 올려서 아트머그에 iframe으로 넣는 용)
      ▸ 이미지/움짤: 이 파일과 같은 곳에 아래 이름으로 올리면 자동으로 들어가요 (확장자까지 똑같이)
-       profile.png · model1.png · model2.png · work_black.gif
+       profile.png · model1.png · model2.png · work_black.gif · work_husky.gif
        얼굴 각도  face_all.gif  face_x.gif  face_y.gif (검은 머리 소녀 전체/X/Y)  face_lab.gif (연구원, 맨 위 큰 칸)
                  face_lina.gif  face_lina_x.gif  face_lina_y.gif (리나레이나 전체/X/Y)
        눈동자    eye_goat.gif (염소)  eye_lina.gif (리나레이나)  eye_lab.gif (연구원)
@@ -508,6 +508,8 @@
 #mv .mv-wk .ph.empty::before{content:"썸네일";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sky-d);font-weight:900;}
 #mv .mv-wk .tg{position:absolute;left:12px;top:12px;font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:3px 11px;}
 #mv .mv-wk .nw{position:absolute;right:12px;top:12px;font-size:11.5px;font-weight:900;color:#fff;background:var(--pink);border-radius:999px;padding:3px 11px;}
+#mv .mv-wk .nw.wip{background:var(--yel-d);color:#5a4500;}
+#mv .mv-wk .v[disabled]{opacity:.55;cursor:default;}
 #mv .mv-wk .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;}
 #mv .mv-wk .nm{font-family:'MvMeetme','Pretendard',sans-serif;font-size:23px;line-height:1.2;}
 #mv .mv-wk .pr{font-size:13px;color:var(--sub);margin:2px 0 12px;}
@@ -659,6 +661,11 @@
     <div class="mv-wslide">
     <button type="button" class="mv-warr pv" aria-label="이전 모델">‹</button>
     <div class="mv-works">
+      <!-- 작업 중: 완성되면 data-video 에 유튜브 ID 넣고, "작업 중" 표시(span class="nw wip") 지우기 -->
+      <div class="mv-wk wip" data-name="허스키 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="">
+        <div class="ph"><img src="work_husky.gif" alt="허스키 소녀"><span class="tg">전신</span><span class="nw wip">작업 중</span></div>
+        <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+      </div>
       <div class="mv-wk new" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
         <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span><span class="nw">NEW</span></div>
         <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
