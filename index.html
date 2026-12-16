@@ -441,6 +441,44 @@
 @media (max-width:760px){ #mv .mv-mcards{gap:8px;} #mv .mv-mcards b{font-size:14px;} }
 
 
+
+/* 예약 현황 (한 줄 4칸) + 작업 과정 (가로 단계) */
+#mv #mv-sched .mv-mcards{grid-template-columns:repeat(4,1fr);gap:12px;}
+#mv #mv-sched .mv-mcards .mc{padding:18px 6px 20px;}
+#mv .mv-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;}
+#mv .mv-steps::before{content:"";position:absolute;left:10%;right:10%;top:30px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--sky-l) 0 8px,transparent 8px 14px);z-index:0;}
+#mv .mv-steps li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#f6faff;border:1.5px solid #dbe8fb;border-radius:18px;padding:14px 8px 16px;}
+#mv .mv-steps i{width:34px;height:34px;border-radius:50%;background:var(--sky);color:#fff;font-style:normal;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #fff;}
+#mv .mv-steps b{font-size:15px;color:var(--ink);font-weight:900;word-break:keep-all;}
+#mv .mv-steps span{font-size:12.5px;color:var(--sub);line-height:1.5;word-break:keep-all;}
+#mv .mv-steps .hl{background:var(--yel-l);border-color:var(--yel-d);}
+#mv .mv-steps .hl i{background:#e8c440;}
+#mv .mv-steps-star{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;background:linear-gradient(90deg,#fff5f9,#fffdf3,#eef4fd);border:1.5px dashed #f9c3d6;border-radius:16px;padding:13px 16px;font-size:14px;color:var(--sub);}
+#mv .mv-steps-star span{color:#e0679c;font-size:18px;}
+#mv .mv-steps-star b{color:var(--ink);}
+@media (max-width:760px){
+  #mv #mv-sched .mv-mcards{grid-template-columns:1fr 1fr;}
+  #mv .mv-steps{grid-template-columns:1fr;gap:10px;}
+  #mv .mv-steps::before{left:33px;right:auto;top:20px;bottom:20px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--sky-l) 0 8px,transparent 8px 14px);}
+  #mv .mv-steps li{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;column-gap:12px;row-gap:2px;padding:12px 14px;}
+  #mv .mv-steps i{flex:none;}
+  #mv .mv-steps li span{flex-basis:100%;padding-left:46px;}
+  #mv .mv-steps li span br{display:none;}
+}
+
+/* 판매 모델: 마우스 올리면 포함 기능 */
+#mv .mv-order{margin:-6px 0 14px;font-size:12.5px;color:var(--mute);text-align:center;}
+#mv .mv-item .ph{overflow:hidden;cursor:pointer;outline:none;}
+#mv .mv-item .spec{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;background:rgba(255,255,255,.93);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;}
+#mv .mv-item .spec .st{font-size:14px;font-weight:900;color:var(--sky-d);}
+#mv .mv-item .spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:start;}
+#mv .mv-item .spec dt{font-size:11.5px;font-weight:800;color:#fff;background:var(--sky);border-radius:999px;padding:2px 9px;white-space:nowrap;text-align:center;}
+#mv .mv-item .spec dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all;}
+#mv .mv-item .hint{position:absolute;right:10px;bottom:10px;z-index:1;font-size:11.5px;font-weight:800;color:var(--sky-d);background:rgba(255,255,255,.9);border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(77,130,188,.18);transition:opacity .2s;}
+#mv .mv-item .hint::before{content:"ⓘ ";}
+#mv .mv-item .ph:hover .spec,#mv .mv-item .ph:focus-visible .spec,#mv .mv-item .ph.show .spec{opacity:1;transform:none;pointer-events:auto;}
+#mv .mv-item .ph:hover .hint,#mv .mv-item .ph.show .hint{opacity:0;}
+
 /* 신청 범위 탭 */
 #mv .mv-scopebox{margin:18px 0 18px;padding:16px;background:var(--sky-ll);border-radius:20px;}
 #mv .mv-ftabs-t{font-weight:800;font-size:15px;color:var(--ink);margin:0 0 12px 2px;}
@@ -639,6 +677,31 @@
   .mv-modal .ft{flex-wrap:wrap;}
   .mv-modal .go{width:100%;margin-left:0;}
 }
+
+/* 리깅 디테일 탭: 눌러보고 싶게 */
+#mv #mv-detail .mv-tabs-t{margin:4px 0 10px 2px;font-size:14px;font-weight:800;color:var(--ink);}
+#mv #mv-detail .mv-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:12px;background:var(--sky-ll);border:0;border-radius:20px;box-shadow:none;margin:0 0 20px;}
+#mv #mv-detail .mv-tabs button{position:relative;border:2px solid var(--sky-l);border-radius:14px;padding:12px 4px;background:#fff;color:var(--ink);font-size:14.5px;font-weight:800;box-shadow:0 3px 0 var(--sky-l);transition:transform .12s,box-shadow .12s,background .15s,border-color .15s,color .15s;word-break:keep-all;}
+#mv #mv-detail .mv-tabs button:hover{background:#fff;border-color:var(--sky);transform:translateY(-2px);box-shadow:0 5px 0 var(--sky-l);}
+#mv #mv-detail .mv-tabs button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sky-l);}
+#mv #mv-detail .mv-tabs button.on{background:var(--sky-d);border-color:var(--sky-d);color:#fff;box-shadow:0 3px 0 #355f8f;transform:none;}
+#mv #mv-detail .mv-tabs button.on::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--sky-d);}
+@media (max-width:760px){
+  #mv #mv-detail .mv-tabs{grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;}
+  #mv #mv-detail .mv-tabs button{padding:10px 2px;font-size:13px;}
+  #mv #mv-detail .mv-tabs button.on::after{display:none;}
+}
+
+/* 포트폴리오 LD / SD 나누기 */
+#mv .mv-wfilter{position:relative;display:inline-flex;gap:0;padding:5px;margin:0 0 16px;background:#fff;border:1.5px solid var(--sky-l);border-radius:999px;box-shadow:0 4px 14px rgba(77,130,188,.10);}
+#mv .mv-wfilter button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--sub);border-radius:999px;padding:9px 22px;font:inherit;font-size:14.5px;font-weight:800;letter-spacing:.02em;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s;}
+#mv .mv-wfilter button small{min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--sky-d);background:var(--sky-ll);border-radius:999px;padding:0 6px;transition:background .2s,color .2s;}
+#mv .mv-wfilter button:hover{color:var(--sky-d);}
+#mv .mv-wfilter button.on{color:#fff;background:linear-gradient(135deg,var(--sky) 0%,var(--sky-d) 100%);box-shadow:0 4px 12px rgba(77,130,188,.35);}
+#mv .mv-wfilter button.on small{background:rgba(255,255,255,.28);color:#fff;}
+#mv .mv-wfilter button[data-f=sd].on{background:linear-gradient(135deg,#f6a3c4 0%,#e0679c 100%);box-shadow:0 4px 12px rgba(224,103,156,.35);}
+#mv .mv-wfilter button[data-f=sd]:hover{color:#d4508a;}
+#mv .mv-wfilter button[data-f=sd].on:hover{color:#fff;}
 </style>
 
 <div id="mv">
@@ -660,6 +723,7 @@
   <section class="mv-card" id="mv-works">
     <h2 class="mv-h">포트폴리오</h2>
     <p class="mv-desc">▶ 영상을 누르면 쇼케이스가 열리고, "이 범위로 견적"을 누르면 신청 양식에 범위가 자동으로 선택돼요.</p>
+    <div class="mv-wfilter" role="tablist"><button type="button" class="on" data-f="ld">LD <small></small></button><button type="button" data-f="sd">SD <small></small></button></div>
     <div class="mv-wslide">
     <button type="button" class="mv-warr pv" aria-label="이전 모델">‹</button>
     <div class="mv-works">
@@ -668,8 +732,8 @@
         <div class="ph"><img src="work_husky.gif" alt="허스키 소녀"><span class="tg">전신</span><span class="nw wip">작업 중</span></div>
         <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
       </div>
-      <div class="mv-wk new" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
-        <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span><span class="nw">NEW</span></div>
+      <div class="mv-wk" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
+        <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span></div>
         <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
       </div>
       <div class="mv-wk" data-name="Miove(SD.ver)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="1LakRllg0bE">
@@ -700,6 +764,7 @@
   <!-- ============ 리깅 디테일 ============ -->
   <section class="mv-card" id="mv-detail">
     <h2 class="mv-h">리깅 디테일</h2>
+    <div class="mv-tabs-t">👆 궁금한 부분을 눌러서 움짤로 확인해 보세요</div>
     <div class="mv-tabs" role="tablist"><button type="button" data-tab="face" class="on">얼굴 각도</button><button type="button" data-tab="eye">눈동자</button><button type="button" data-tab="expr">표정</button><button type="button" data-tab="vb">VBridger</button><button type="button" data-tab="prop">추가 소품</button><button type="button" data-tab="body">전신 각도</button><button type="button" data-tab="pose">추가 포즈</button></div>
     <div class="mv-tpanel on" data-tab="face">
       <p class="mv-tcap">어느 각도에서도 자연스러운 얼굴</p>
@@ -791,7 +856,7 @@
   </section>
 
   <!-- ============ ⑤ 예약 현황 + ⑥ 작업 과정 ============ -->
-  <div class="mv-duo">
+  <!-- ============ 예약 현황 (달 추가·변경은 아래 CONFIG 의 segs) ============ -->
   <section class="mv-card" id="mv-sched">
     <h2 class="mv-h">예약 현황</h2>
     <div class="mv-legend"><span><i></i>빈 자리</span><span><i class="done"></i>예약 완료</span></div>
@@ -800,25 +865,29 @@
     <p class="mv-note">※ 예약 슬롯 개수는 변동될 수 있습니다.</p>
   </section>
 
+  <!-- ============ 작업 과정 ============ -->
   <section class="mv-card" id="mv-process">
     <h2 class="mv-h">작업 과정</h2>
-    <div class="mv-flow">
-      <div><i>1</i><span>문의 · 견적 상담 → 결제</span></div>
-      <div class="hl"><i>2</i><span><b>영상으로 2번 컨펌</b> · 얼굴 → 몸 순서</span></div>
-      <div><i>3</i><span>모델 전달 · 세팅 안내</span></div>
-      <div class="hl"><i>★</i><span><b>완성 모델의 고퀄리티 쇼케이스 제작까지</b></span></div>
-    </div>
+    <ol class="mv-steps">
+      <li><i>1</i><b>문의 · 견적 상담</b><span>신청서를 확인하고 <br>일정과 금액을 안내해요</span></li>
+      <li><i>2</i><b>결제 · 작업 시작</b><span>예약한 일정에 맞춰 <br>작업을 시작해요</span></li>
+      <li class="hl"><i>3</i><b>얼굴 컨펌</b><span>영상으로 표정과 <br>각도를 확인해요</span></li>
+      <li class="hl"><i>4</i><b>몸 컨펌</b><span>영상으로 몸 움직임을 <br>한 번 더 확인해요</span></li>
+      <li><i>5</i><b>모델 전달</b><span>VTube Studio <br>세팅까지 안내해요</span></li>
+    </ol>
+    <div class="mv-steps-star"><span>★</span><b>완성 모델의 고퀄리티 쇼케이스 영상 제작까지</b> 함께해요</div>
   </section>
-  </div>
 
   <!-- ============ 판매 중 모델 ============ -->
   <!-- 모델 추가: mv-item 줄을 복사해 아래에 붙여넣기 / 판매 완료는 class="mv-item sold" 로 바꾸면 SOLD OUT 표시돼요 -->
   <section class="mv-card" id="mv-sale">
     <h2 class="mv-h">판매 중 모델</h2>
-    <p class="mv-desc">바로 사용 가능한 리깅 완성 모델이에요.</p>
+    <p class="mv-desc">바로 사용 가능한 리깅 완성 모델이에요. 이미지에 마우스를 올리면(폰은 누르면) 포함된 기능이 보여요.</p>
+    <p class="mv-order">※ 왼쪽부터 최근에 작업한 순서예요.</p>
+    <!-- 포함 기능 바꾸기: 각 모델의 <dt>항목</dt><dd>내용</dd> 줄을 고치거나 복사해서 추가 -->
     <div class="mv-sale">
-      <div class="mv-item"><div class="ph"><img src="model1.png" alt="판매 모델 염소 소녀"><span class="bdg">판매 중</span></div><div class="info"><div class="nm">염소 소녀</div><div class="pr">1,400,000원</div></div></div>
-      <div class="mv-item"><div class="ph"><img src="model2.png" alt="판매 모델 검은 머리 소녀"><span class="bdg">판매 중</span></div><div class="info"><div class="nm">검은 머리 소녀</div><div class="pr">850,000원<small>저작권 포함 1,000,000원</small></div></div></div>
+      <div class="mv-item"><div class="ph" tabindex="0"><img src="model2.png" alt="판매 모델 검은 머리 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 얼굴 그림자, 검은 눈동자, 홍조, 눈물, 뱅글 눈</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 X)</dd><dt>추가 포즈</dt><dd>책 든 팔</dd><dt>추가 소품</dt><dd>가방</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">검은 머리 소녀</div><div class="pr">850,000원<small>저작권 포함 1,000,000원</small></div></div></div>
+      <div class="mv-item"><div class="ph" tabindex="0"><img src="model1.png" alt="판매 모델 염소 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 반짝 눈, 얼굴 그림자(정색), 홍조</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 O)</dd><dt>추가 포즈</dt><dd>가깝게 다가오기, 양옆 발 콕콕</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">염소 소녀</div><div class="pr">1,400,000원</div></div></div>
     </div>
     <div class="mv-buy">💌 <b>구매를 희망하시면 문의 남겨주세요!</b> 원하시는 모델 이름을 함께 적어주시면 빠르게 안내드릴게요.</div>
   </section>
@@ -1123,12 +1192,13 @@
     reviewOn: true,           // 리뷰 이벤트 끝나면 false
     reviewDiscount: 30000,    // 리뷰 이벤트 할인 금액
     halfPlus: 100000,         // 반신(흉상 + 엉덩이·허벅지) 추가금
-    months: ['11월','12월','1월'],   // 위쪽 달 이름
+    months: ['12월','1월','2월','3월'],   // 달 이름
     // slots = 전체 자리, booked = 찬 자리, hot:true = 진한 파란색 강조, tag = 위에 붙는 분홍 표시
     segs: [
-      {span:2, pd:'11월', slots:1, booked:1},
       {span:2, pd:'12월', slots:2, booked:2},
-      {span:2, pd:'1월', slots:2, booked:2}
+      {span:2, pd:'1월', slots:2, booked:2},
+      {span:2, pd:'2월', slots:2, booked:0, hot:true},
+      {span:2, pd:'3월', slots:2, booked:0}
     ],
     base: { half:{name:'흉상', price:320000}, halfplus:{name:'반신', price:420000}, full:{name:'전신', price:640000}, sd:{name:'SD 리깅만', price:200000} },
     sdIllust: 350000,         // SD 일러 포함 가격
@@ -1352,10 +1422,11 @@
   render();
 
 
-  /* 작업한 모델 좌우 슬라이드 */
+  /* 작업한 모델 좌우 슬라이드 + LD / SD 나누기 */
   (function(){
     var box=$('.mv-works'), pv=$('.mv-warr.pv'), nx=$('.mv-warr.nx'), dots=$('.mv-wdots'); if(!box) return;
-    var cards=$$('.mv-wk');
+    var all=$$('.mv-wk'), cards=all;
+    var kind=function(c){ return c.getAttribute('data-scope')==='sd'?'sd':'ld'; };
     var step=function(){ return cards.length>1 ? cards[1].offsetLeft-cards[0].offsetLeft : box.clientWidth; };
     var pages=function(){ var per=Math.max(1,Math.round(box.clientWidth/step())); return Math.max(1,cards.length-per+1); };
     var upd=function(){
@@ -1366,10 +1437,35 @@
       dots.style.display=n>1?'':'none';
       Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur);});
     };
+    var fbox=$('.mv-wfilter');
+    var show=function(f){
+      all.forEach(function(c){ c.style.display=(kind(c)===f)?'':'none'; });
+      cards=all.filter(function(c){ return kind(c)===f; });
+      if(fbox) Array.prototype.forEach.call(fbox.children,function(b){ b.classList.toggle('on',b.getAttribute('data-f')===f); });
+      box.scrollLeft=0; upd();
+    };
+    if(fbox){
+      Array.prototype.forEach.call(fbox.children,function(b){
+        var f=b.getAttribute('data-f'), n=all.filter(function(c){return kind(c)===f;}).length;
+        var sm=b.querySelector('small'); if(sm) sm.textContent=n;
+        b.addEventListener('click',function(){ show(f); });
+      });
+    }
     if(pv) pv.addEventListener('click',function(){ box.scrollBy({left:-step(),behavior:'smooth'}); });
     if(nx) nx.addEventListener('click',function(){ box.scrollBy({left:step(),behavior:'smooth'}); });
-    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+    box.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd);
+    show('ld');
   })();
+
+  /* 판매 모델: 폰에서는 눌러서 포함 기능 보기 */
+  $$('.mv-item .ph').forEach(function(ph){
+    if(!ph.querySelector('.spec')) return;
+    ph.addEventListener('click',function(){
+      var on=!ph.classList.contains('show');
+      $$('.mv-item .ph.show').forEach(function(o){o.classList.remove('show');});
+      if(on) ph.classList.add('show');
+    });
+  });
   /* 페이지 안 이동 (견적 내보기 · 이 범위로 견적) */
   var goTo=function(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); };
   var pickScope=function(sc){
