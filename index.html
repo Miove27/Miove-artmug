@@ -702,6 +702,71 @@
 #mv .mv-wfilter button[data-f=sd].on{background:linear-gradient(135deg,#f6a3c4 0%,#e0679c 100%);box-shadow:0 4px 12px rgba(224,103,156,.35);}
 #mv .mv-wfilter button[data-f=sd]:hover{color:#d4508a;}
 #mv .mv-wfilter button[data-f=sd].on:hover{color:#fff;}
+
+/* 포트폴리오 카드 하단: [쇼케이스 보기] 버튼 + 가격·견적 링크 줄 */
+#mv .mv-wk.hasv .ph{cursor:pointer;}
+#mv .mv-wk.hasv .ph:hover img{filter:brightness(.95);}
+#mv .mv-wk .b>.pr{display:none;}
+#mv .mv-wk .ac{flex-direction:column;gap:8px;}
+#mv .mv-wk .ac .v{flex:none;width:100%;padding:11px 0;font-size:13.5px;}
+#mv .mv-wk .ac .v:not([disabled]){background:var(--sky-d);color:#fff;box-shadow:0 3px 0 #355f8f;transition:transform .12s,box-shadow .12s,filter .15s;}
+#mv .mv-wk .ac .v:not([disabled]):hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 4px 0 #355f8f;}
+#mv .mv-wk .ac .v:not([disabled]):active{transform:translateY(2px);box-shadow:0 1px 0 #355f8f;}
+#mv .mv-wk .ac .q{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 4px 2px;background:none;border-radius:0;border-top:1.5px dashed var(--line);color:var(--ink);font-size:13px;text-align:left;}
+#mv .mv-wk .ac .q .pr{margin:0;font-size:12.5px;color:var(--sub);font-weight:700;}
+#mv .mv-wk .ac .q .pr b{font-size:16px;color:var(--sky-d);}
+#mv .mv-wk.new .ac .q .pr b{color:var(--pink);}
+#mv .mv-wk .ac .q .qt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--mute);white-space:nowrap;transition:color .15s;}
+#mv .mv-wk .ac .q .qt i{font-style:normal;font-size:15px;transition:transform .2s;}
+#mv .mv-wk .ac .q:hover .qt{color:var(--sky-d);}
+#mv .mv-wk .ac .q:hover .qt i{transform:translateX(4px);}
+#mv .mv-wk .ac .q:hover .qt span{text-decoration:underline;text-underline-offset:3px;}
+
+/* ===== 버튼 디자인 통일 (포트폴리오 LD/SD 탭 스타일 기준) ===== */
+#mv{--btn-g:linear-gradient(135deg,var(--sky) 0%,var(--sky-d) 100%);--btn-gp:linear-gradient(135deg,#f6a3c4 0%,#e0679c 100%);--btn-sh:0 4px 12px rgba(77,130,188,.35);--btn-shp:0 4px 12px rgba(224,103,156,.35);}
+/* 탭 묶음: 흰 알약 틀 + 고른 것만 그라데이션 */
+#mv #mv-detail .mv-tabs,#mv .mv-ftabs,#mv .mv-sdtabs{background:#fff;border:1.5px solid var(--sky-l);border-radius:999px;padding:5px;box-shadow:0 4px 14px rgba(77,130,188,.10);gap:4px;}
+#mv .mv-scopebox{background:transparent;padding:0;}
+#mv .mv-sdtabs{display:inline-flex;margin-left:auto;margin-right:auto;border-color:#f9c3d6;box-shadow:0 4px 14px rgba(224,103,156,.10);}
+#mv .mv-sdr{text-align:center;}
+#mv #mv-detail .mv-tabs button,#mv .mv-sdtabs button,#mv .mv-ftab>span{border:0;background:transparent;color:var(--sub);border-radius:999px;box-shadow:none;transform:none;font-weight:800;transition:color .2s,background .2s,box-shadow .2s;}
+#mv #mv-detail .mv-tabs button{padding:10px 4px;font-size:14px;}
+#mv #mv-detail .mv-tabs button:hover,#mv .mv-ftab:hover>span{background:transparent;color:var(--sky-d);transform:none;box-shadow:none;border:0;}
+#mv #mv-detail .mv-tabs button:active{transform:none;box-shadow:none;}
+#mv #mv-detail .mv-tabs button.on,#mv .mv-ftab input:checked+span{background:var(--btn-g);color:#fff;box-shadow:var(--btn-sh);border:0;}
+#mv #mv-detail .mv-tabs button.on::after{display:none;}
+#mv .mv-ftab>span{padding:10px 4px;}
+#mv .mv-ftab small{color:var(--mute);}
+#mv .mv-ftab input:checked+span small{color:rgba(255,255,255,.85);}
+#mv .mv-ftab input:checked+span::after{display:none;}
+#mv .mv-ftab.sd input:checked+span{background:var(--btn-gp);box-shadow:var(--btn-shp);}
+#mv .mv-ftab.sd:hover>span{color:#d4508a;}
+#mv .mv-sdtabs button{padding:8px 24px;color:#d4508a;}
+#mv .mv-sdtabs button.on{background:var(--btn-gp);color:#fff;box-shadow:var(--btn-shp);}
+/* 주 버튼: 그라데이션 알약 */
+#mv .mv-wk .ac .v:not([disabled]),#mv .mv-btn,#mv .mv-cta,.mv-modal .go{background:var(--btn-g);color:#fff;border:0;border-radius:999px;box-shadow:var(--btn-sh);transition:transform .15s,filter .15s,box-shadow .15s;}
+#mv .mv-wk .ac .v:not([disabled]):hover,#mv .mv-btn:hover,#mv .mv-cta:hover,.mv-modal .go:hover{background:var(--btn-g);filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,130,188,.4);}
+#mv .mv-wk .ac .v:not([disabled]):active,#mv .mv-btn:active,#mv .mv-cta:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(77,130,188,.3);}
+#mv .mv-cta.pk{background:var(--btn-gp);box-shadow:var(--btn-shp);}
+#mv .mv-cta.pk:hover{background:var(--btn-gp);box-shadow:0 6px 16px rgba(224,103,156,.4);}
+#mv .mv-btn.ok,#mv .mv-btn.ok:hover{background:linear-gradient(135deg,#7fd3a8,#3fb37f);box-shadow:0 4px 12px rgba(63,179,127,.35);}
+#mv .mv-btn.lock,#mv .mv-btn.lock:hover{background:#dde4ee;color:#fff;box-shadow:none;transform:none;filter:none;}
+/* 보조 버튼: 흰 알약 + 연한 테두리 */
+#mv .mv-btn.ghost,#mv .mv-btn.ghost:hover{background:#fff;color:var(--sky-d);border:1.5px solid var(--sky-l);box-shadow:none;filter:none;}
+#mv .mv-btn.ghost:hover{border-color:var(--sky);transform:translateY(-1px);}
+#mv .mv-wk .ac .v[disabled]{border-radius:999px;}
+/* 선택 칩(신청 양식): 고르면 그라데이션 */
+#mv .mv-pill span{border-color:var(--sky-l);color:var(--sub);}
+#mv .mv-pill:hover span{border-color:var(--sky);color:var(--sky-d);}
+#mv .mv-pill input:checked+span{background:var(--btn-g);border-color:transparent;color:#fff;box-shadow:var(--btn-sh);}
+@media (max-width:760px){
+  #mv #mv-detail .mv-tabs,#mv .mv-ftabs{border-radius:22px;}
+}
+#mv .mv-wfilter-wrap{text-align:center;}
+#mv .mv-wfilter{margin-left:auto;margin-right:auto;}
+#mv .mv-col .go{background:var(--btn-g);border:0;color:#fff;padding:7px 16px;box-shadow:var(--btn-sh);transition:transform .15s,filter .15s,box-shadow .15s;}
+#mv .mv-col .go:hover{background:var(--btn-g);color:#fff;filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,130,188,.4);}
+#mv .mv-col .go.off{background:#dde4ee;color:#fff;box-shadow:none;}
 </style>
 
 <div id="mv">
@@ -722,31 +787,36 @@
   <!-- 모델 추가: mv-wk 덩어리 하나를 복사 · data-video 에 유튜브 영상 ID, data-scope 에 half(흉상)/halfplus(반신)/full(전신)/sd -->
   <section class="mv-card" id="mv-works">
     <h2 class="mv-h">포트폴리오</h2>
-    <p class="mv-desc">▶ 영상을 누르면 쇼케이스가 열리고, "이 범위로 견적"을 누르면 신청 양식에 범위가 자동으로 선택돼요.</p>
-    <div class="mv-wfilter" role="tablist"><button type="button" class="on" data-f="ld">LD <small></small></button><button type="button" data-f="sd">SD <small></small></button></div>
+    <p class="mv-desc">썸네일이나 ▶ 쇼케이스 보기를 누르면 영상이 열리고, "이 범위로 견적"을 누르면 신청 양식에 범위가 자동으로 선택돼요.</p>
+    <div class="mv-wfilter-wrap"><div class="mv-wfilter" role="tablist"><button type="button" class="on" data-f="ld">LD <small></small></button><button type="button" data-f="sd">SD <small></small></button></div></div>
     <div class="mv-wslide">
     <button type="button" class="mv-warr pv" aria-label="이전 모델">‹</button>
     <div class="mv-works">
       <!-- 작업 중: 완성되면 data-video 에 유튜브 ID 넣고, "작업 중" 표시(span class="nw wip") 지우기 -->
       <div class="mv-wk wip" data-name="허스키 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="">
         <div class="ph"><img src="work_husky.gif" alt="허스키 소녀"><span class="tg">전신</span><span class="nw wip">작업 중</span></div>
-        <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+        <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
         <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span></div>
-        <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+        <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+      </div>
+      <!-- 이름 미정 SD: 이름 정해지면 data-name 과 nm 글자 바꾸기 · 영상 나오면 data-video 에 유튜브 ID -->
+      <div class="mv-wk" data-name="원숭이 소녀 (SD)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="">
+        <div class="ph"><img src="work_monkey.gif" alt="원숭이 소녀 SD"><span class="tg">SD</span></div>
+        <div class="b"><div class="nm">원숭이 소녀 (SD)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="Miove(SD.ver)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="1LakRllg0bE">
         <div class="ph"><img src="work_sd.gif" alt="SD 미오브"><span class="tg">SD</span></div>
-        <div class="b"><div class="nm">Miove(SD.ver)</div><div class="pr">SD <b>20만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+        <div class="b"><div class="nm">Miove(SD.ver)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="리나 레이나 님" data-scope="halfplus" data-tag="반신" data-price="반신 <b>42만원~</b>" data-video="itdtQLT0Pis">
         <div class="ph"><img src="work_lina.gif" alt="리나레이나"><span class="tg">반신</span></div>
-        <div class="b"><div class="nm">리나 레이나 님</div><div class="pr">반신 <b>42만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+        <div class="b"><div class="nm">리나 레이나 님</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">반신 <b>42만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="염소 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="zM_-LtGsfJ8">
         <div class="ph"><img src="work_goat.gif" alt="염소 소녀"><span class="tg">전신</span></div>
-        <div class="b"><div class="nm">염소 소녀 (판매 모델)</div><div class="pr">전신 <b>64만원~</b></div><div class="ac"><button type="button" class="v">▶ 영상</button><button type="button" class="q">이 범위로 견적</button></div></div>
+        <div class="b"><div class="nm">염소 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
     </div>
     <button type="button" class="mv-warr nx" aria-label="다음 모델">›</button>
@@ -1523,6 +1593,10 @@
     $$('.mv-wk').forEach(function(card){
       var v=card.querySelector('.v'), q=card.querySelector('.q');
       if(!card.getAttribute('data-video')){ v.disabled=true; v.textContent='영상 준비 중'; }
+      else {
+        card.classList.add('hasv');
+        card.querySelector('.ph').addEventListener('click',function(){ open(card); });
+      }
       v.addEventListener('click',function(){ open(card); });
       q.addEventListener('click',function(){ pickScope(card.getAttribute('data-scope')); goTo('mv-apply'); });
     });
