@@ -14,7 +14,7 @@
        얼굴 각도  face_all.gif  face_x.gif  face_y.gif (검은 머리 소녀 전체/X/Y)  face_lab.gif (연구원, 맨 위 큰 칸)
                  face_lina.gif  face_lina_x.gif  face_lina_y.gif (리나레이나 전체/X/Y)
        눈동자    eye_goat.gif (염소)  eye_lina.gif (리나레이나)  eye_lab.gif (연구원)
-       표정      expr_tear.gif (눈물)  expr_angry.gif (화남+정색)  expr_shy.gif (부끄러움+하트눈)  expr_surprise.gif (놀람)
+       표정      expr_tear.gif (눈물)  expr_shy.gif (부끄러움+하트눈)  expr_surprise.gif (놀람+반짝 눈)  expr_black.gif (검은 눈+정색)  expr_spiral.gif (뱅글 눈)  expr_special.gif (특수 눈)
        VBridger  vb_cheek.gif  vb_mouth.gif  vb_tongue.gif  vb_lip.gif
        추가 소품  prop_glasses.gif  prop_chain.gif  prop_ribbon.gif
        전신 각도  body_x.gif  body_y.gif  body_z.gif
@@ -767,6 +767,148 @@
 #mv .mv-col .go{background:var(--btn-g);border:0;color:#fff;padding:7px 16px;box-shadow:var(--btn-sh);transition:transform .15s,filter .15s,box-shadow .15s;}
 #mv .mv-col .go:hover{background:var(--btn-g);color:#fff;filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 6px 16px rgba(77,130,188,.4);}
 #mv .mv-col .go.off{background:#dde4ee;color:#fff;box-shadow:none;}
+#mv .mv-comnote{margin-top:-6px;}
+#mv .mv-comnote b{color:var(--ink);}
+#mv .mv-item .bdg.il{left:auto;right:10px;background:#fde7f0;color:#c2185b;}
+#mv .mv-item .pr small.br{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-weight:600;line-height:1.5;}
+#mv .mv-item .pr small.br em{font-style:normal;color:#c2185b;}
+#mv .mv-item .pr small .k{white-space:nowrap;}
+
+/* ===== 판매 모델 슬라이드 ===== */
+#mv .mv-sl-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:6px 0 18px;}
+#mv .mv-sl-tab{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;width:84px;text-align:center;}
+#mv .mv-sl-tab .fc{width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--sky-l);border:3px solid transparent;box-shadow:0 0 0 1.5px var(--sky-l);transition:transform .15s,border-color .15s,box-shadow .15s;}
+#mv .mv-sl-tab .fc img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;transform:scale(1.9);transform-origin:50% 14%;display:block;}
+#mv .mv-sl-tab .fc img.face{transform:none;object-position:center;}
+#mv .mv-sl-tab .tn{font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.3;word-break:keep-all;}
+#mv .mv-sl-tab:hover .fc{transform:translateY(-2px);}
+#mv .mv-sl-tab.on .fc{border-color:#fff;box-shadow:0 0 0 3px var(--sky-d),0 4px 12px rgba(77,130,188,.35);}
+#mv .mv-sl-tab.on .tn{color:var(--sky-d);font-weight:800;}
+#mv .mv-sl-tab:focus-visible .fc{outline:2px solid var(--sky-d);outline-offset:3px;}
+#mv .mv-sl-view{display:flex;align-items:center;gap:12px;}
+#mv .mv-sl-nav{all:unset;cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid var(--sky-l);color:var(--sky-d);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:.15s;}
+#mv .mv-sl-nav:hover{background:var(--btn-g);color:#fff;border-color:transparent;}
+#mv .mv-sl-win{flex:1;min-width:0;overflow:hidden;border-radius:22px;touch-action:pan-y;}
+#mv .mv-sl-track{display:flex;align-items:flex-start;transition:transform .4s cubic-bezier(.3,.7,.2,1);}
+#mv .mv-sl-win{transition:height .35s ease;}
+#mv .mv-sl-item{flex:0 0 100%;min-width:0;box-sizing:border-box;display:grid;align-content:start;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;border:1.5px solid var(--line);border-radius:22px;background:#fff;padding:20px;}
+#mv .mv-sl-item .ph{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--sky-l);}
+#mv .mv-sl-item .ph::before{content:"MODEL";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:2px;color:var(--sky-d);}
+#mv .mv-sl-item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+#mv .mv-sl-item .bdg{position:absolute;top:12px;left:12px;background:var(--yel);color:#8a6b00;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;}
+#mv .mv-sl-item .info{display:flex;flex-direction:column;gap:6px;padding-top:4px;}
+#mv .mv-sl-item .nm{font-size:22px;font-weight:800;}
+#mv .mv-sl-item .pr{font-size:26px;font-weight:900;color:var(--sky-d);}
+#mv .mv-sl-item .pr small{display:block;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--sub);}
+#mv .mv-sl-item .pr small.br{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--sky-ll);font-weight:600;line-height:1.75;}
+#mv .mv-sl-item .pr small .k{white-space:nowrap;}
+#mv .mv-sl-item .feat{margin-top:12px;}
+#mv .mv-sl-item .feat .st{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:8px;}
+#mv .mv-sl-item .feat dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;line-height:1.55;}
+#mv .mv-sl-item .feat dt{font-weight:800;color:var(--sky-d);white-space:nowrap;}
+#mv .mv-sl-item .feat dd{margin:0;color:var(--ink);word-break:keep-all;}
+#mv .mv-sl-item .feat.none{color:var(--mute);font-size:13px;}
+#mv .mv-sl-dots{display:flex;justify-content:center;gap:7px;margin:14px 0 4px;}
+#mv .mv-sl-dots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:999px;background:var(--sky-l);transition:width .25s,background .25s;}
+#mv .mv-sl-dots button.on{width:24px;background:var(--btn-g);}
+@media (max-width:720px){
+  #mv .mv-sl-item{grid-template-columns:1fr;gap:16px;padding:14px;}
+  #mv .mv-sl-item .ph{max-width:340px;width:100%;margin:0 auto;}
+  #mv .mv-sl-nav{display:none;}
+  #mv .mv-sl-tabs{gap:10px;}
+  #mv .mv-sl-tab{width:72px;}
+  #mv .mv-sl-tab .fc{width:54px;height:54px;}
+}
+
+/* ===== 판매 모델 정리 v2 ===== */
+#mv .mv-sl-notes{margin:0 0 18px;border:1.5px solid var(--sky-l);border-radius:16px;background:#fff;overflow:hidden;}
+#mv .mv-sl-notes summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;font-size:14px;font-weight:800;color:var(--sky-d);}
+#mv .mv-sl-notes summary::-webkit-details-marker{display:none;}
+#mv .mv-sl-notes summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub);background:var(--sky-ll);border-radius:999px;padding:3px 10px;}
+#mv .mv-sl-notes summary em .c{display:none;}
+#mv .mv-sl-notes[open] summary em .o{display:none;}
+#mv .mv-sl-notes[open] summary em .c{display:inline;}
+#mv .mv-sl-notes summary em::after{content:" ▾";}
+#mv .mv-sl-notes[open] summary em::after{content:" ▴";}
+#mv .mv-sl-notes ul{margin:0;padding:4px 18px 16px 36px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.65;color:var(--sub);}
+#mv .mv-sl-notes li::marker{color:var(--sky);}
+#mv .mv-sl-notes b{color:var(--ink);}
+#mv .mv-sl-tab{width:104px;}
+#mv .mv-sl-tab .fc{width:86px;height:86px;}
+#mv .mv-sl-tab .tn{font-size:13.5px;}
+#mv .mv-sl-item .pr{display:flex;align-items:baseline;gap:10px;font-size:30px;}
+#mv .mv-sl-item .pr .pl{font-size:12px;font-weight:800;color:#fff;background:var(--btn-g);border-radius:999px;padding:3px 10px;transform:translateY(-4px);}
+#mv .mv-sl-item .pr2{font-size:13.5px;font-weight:600;color:var(--sub);}
+#mv .mv-sl-item .pr2 b{color:var(--ink);font-weight:800;}
+#mv .mv-sl-item .ptb{margin-top:14px;border:1.5px solid var(--sky-l);border-radius:14px;overflow:hidden;font-size:13.5px;}
+#mv .mv-sl-item .ptb .r{display:grid;grid-template-columns:84px 1fr 1.25fr;align-items:center;padding:10px 14px;border-top:1px solid var(--sky-ll);}
+#mv .mv-sl-item .ptb .r:first-child{border-top:0;}
+#mv .mv-sl-item .ptb .h{background:var(--sky-ll);font-size:12px;font-weight:800;color:var(--sub);padding:8px 14px;}
+#mv .mv-sl-item .ptb .lb{font-weight:800;color:var(--ink);}
+#mv .mv-sl-item .ptb .v{font-weight:700;color:var(--ink);white-space:nowrap;}
+#mv .mv-sl-item .ptb .v i{font-style:normal;display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:6px;}
+#mv .mv-sl-item .ptb .v.up i{background:#fde7f0;color:#c2185b;}
+#mv .mv-sl-item .ptb .v.span{grid-column:2 / 4;}
+#mv .mv-sl-item .ptb .v.span i{background:#fde7f0;color:#c2185b;margin:0 0 0 8px;}
+#mv .mv-sl-item .ptb .t{background:#f7fbff;}
+#mv .mv-sl-item .ptb .t .v{color:var(--sky-d);font-weight:900;font-size:14.5px;}
+#mv .mv-sl-item .feat{margin-top:16px;border-radius:14px;background:var(--sky-ll);padding:14px 16px;}
+#mv .mv-sl-item .feat .st{font-size:13.5px;}
+#mv .mv-sl-item .feat dl{grid-template-columns:auto 1fr;gap:8px 12px;}
+#mv .mv-sl-item .feat dt{font-size:11.5px;color:#fff;background:var(--sky-d);border-radius:999px;padding:2px 10px;align-self:start;margin-top:1px;text-align:center;}
+#mv .mv-sl-item .feat.none{background:var(--sky-ll);color:var(--sub);}
+@media (max-width:720px){
+  #mv .mv-sl-tab{width:84px;} #mv .mv-sl-tab .fc{width:68px;height:68px;}
+  #mv .mv-sl-item .pr{font-size:26px;}
+
+  #mv .mv-sl-item .ptb .v{white-space:normal;}
+  #mv .mv-sl-item .ptb .v.up i{display:block;width:max-content;margin:0 0 3px;}
+}
+/* 슬라이드 hover 기능 */
+#mv .mv-sl-item .ph{overflow:hidden;cursor:pointer;outline:none;}
+#mv .mv-sl-item .spec{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;background:rgba(255,255,255,.93);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;}
+#mv .mv-sl-item .spec .st{font-size:14px;font-weight:900;color:var(--sky-d);}
+#mv .mv-sl-item .spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:start;}
+#mv .mv-sl-item .spec dt{font-size:11.5px;font-weight:800;color:#fff;background:var(--sky);border-radius:999px;padding:2px 9px;white-space:nowrap;text-align:center;}
+#mv .mv-sl-item .spec dd{margin:0;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all;}
+#mv .mv-sl-item .hint{position:absolute;right:10px;bottom:10px;z-index:1;font-size:11.5px;font-weight:800;color:var(--sky-d);background:rgba(255,255,255,.9);border-radius:999px;padding:4px 10px;box-shadow:0 2px 8px rgba(77,130,188,.18);transition:opacity .2s;}
+#mv .mv-sl-item .hint::before{content:"ⓘ ";}
+#mv .mv-sl-item .ph:hover .spec,#mv .mv-sl-item .ph:focus-visible .spec,#mv .mv-sl-item .ph.show .spec{opacity:1;transform:none;pointer-events:auto;}
+#mv .mv-sl-item .ph:hover .hint,#mv .mv-sl-item .ph.show .hint{opacity:0;}
+#mv .mv-sl-item .spec{padding:28px 26px;gap:14px;}
+#mv .mv-sl-item .spec .st{font-size:16px;}
+#mv .mv-sl-item .spec dd{font-size:14px;}
+#mv .mv-sl-item .hint{right:12px;bottom:12px;font-size:12.5px;padding:6px 12px;}
+#mv .mv-sl-item .ptb .r>*:nth-child(3){border-left:1.5px solid var(--sky-l);padding-left:14px;align-self:stretch;display:flex;align-items:center;}
+#mv .mv-sl-item .ptb .r{padding-top:0;padding-bottom:0;}
+#mv .mv-sl-item .ptb .r>*{padding-top:10px;padding-bottom:10px;}
+#mv .mv-sl-item .ptb .h>*{padding-top:8px;padding-bottom:8px;}
+#mv .mv-sl-item .ptb .v.base i{background:#fde7f0;color:#c2185b;margin:4px 0 0;display:block;width:max-content;}
+#mv .mv-sl-item .cr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--ink);margin:-2px 0 6px;}
+#mv .mv-sl-item .cr .cl{font-size:11.5px;font-weight:800;color:var(--sky-d);background:var(--sky-ll);border:1.5px solid var(--sky-l);border-radius:999px;padding:2px 10px;}
+#mv .mv-sl-item .cr b{font-weight:800;}
+#mv .mv-sl-item .cr .go{font-size:12px;font-weight:800;text-decoration:none;color:#fff;background:var(--btn-g);box-shadow:var(--btn-sh);border-radius:999px;padding:4px 12px;transition:transform .15s,filter .15s;}
+#mv .mv-sl-item .cr .go:hover{transform:translateY(-1px);filter:brightness(1.06);}
+#mv .mv-sl-item .ptb .v i{white-space:nowrap;}
+@media (max-width:720px){
+  #mv .mv-sl-item .ptb .r{grid-template-columns:82px minmax(0,1fr) minmax(0,1.2fr);gap:0;padding:0 10px;font-size:12.5px;}
+  #mv .mv-sl-item .ptb .r>*:nth-child(3){flex-direction:column;align-items:flex-start;justify-content:center;padding-left:10px;}
+  #mv .mv-sl-item .ptb .lb{font-size:12px;white-space:nowrap;}
+  #mv .mv-sl-item .ptb .v{white-space:normal;}
+  #mv .mv-sl-item .ptb .v.up i{display:block;margin:0 0 3px;}
+  #mv .mv-sl-item .ptb .v.base i{white-space:normal;width:auto;max-width:100%;}
+}
+#mv .mv-sl-item .ptb .r>*:nth-child(2){border-left:1.5px solid var(--sky-l);padding-left:14px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+@media (max-width:720px){ #mv .mv-sl-item .ptb .r>*:nth-child(2){padding-left:10px;} #mv .mv-sl-item .ptb .t .v{font-size:13px;} }
+
+/* ===== 쇼케이스 버튼: 물망초 ===== */
+#mv .mv-wk .ac .v.fm{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:2px solid var(--sky-l);border-radius:999px;padding:5px 12px;color:var(--sky-d);font-family:'MvMeetme','Pretendard',sans-serif;font-weight:400;font-size:16px;letter-spacing:.3px;box-shadow:0 3px 0 var(--sky-l);transition:transform .15s,box-shadow .15s,background .15s;filter:none;}
+#mv .mv-wk .ac .v.fm:not([disabled]):hover{background:var(--sky-ll);transform:translateY(-1px);box-shadow:0 4px 0 var(--sky-l);filter:none;}
+#mv .mv-wk .ac .v.fm:not([disabled]):active{transform:translateY(2px);box-shadow:0 1px 0 var(--sky-l);}
+#mv .mv-wk .ac .v.fm .fmn{width:28px;height:28px;flex:none;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.3,.7,.3,1);}
+#mv .mv-wk .ac .v.fm:not([disabled]):hover .fmn{transform:rotate(360deg);}
+#mv .mv-wk .ac .v.fm[disabled]{background:#f3f6f9;border-color:#e3e8ec;box-shadow:none;color:var(--mute);padding:9px 12px;font-family:'Pretendard',sans-serif;font-size:13px;font-weight:700;}
+#mv .mv-ahero .mv-gif img,#mv .mv-ahero .mv-gif.hl img{border:0;border-radius:0;background:transparent;box-shadow:none;}
 </style>
 
 <div id="mv">
@@ -794,29 +936,29 @@
     <div class="mv-works">
       <!-- 작업 중: 완성되면 data-video 에 유튜브 ID 넣고, "작업 중" 표시(span class="nw wip") 지우기 -->
       <div class="mv-wk wip" data-name="허스키 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="">
-        <div class="ph"><img src="work_husky.gif" alt="허스키 소녀"><span class="tg">전신</span><span class="nw wip">작업 중</span></div>
-        <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="ph"><img src="work_husky.gif" alt="허스키 소녀"><span class="tg">전신</span></div>
+        <div class="b"><div class="nm">허스키 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="검은 머리 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="k4rRAs5gtJ8">
         <div class="ph"><img src="work_black.gif" alt="검은 머리 소녀"><span class="tg">전신</span></div>
-        <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="b"><div class="nm">검은 머리 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       
       <div class="mv-wk" data-name="애숭이 (SD)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="nkLJ3QDXOTI">
         <div class="ph"><img src="work_monkey.gif" alt="애숭이 SD"><span class="tg">SD</span></div>
-        <div class="b"><div class="nm">애숭이 (SD)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="b"><div class="nm">애숭이 (SD)</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="Miove(SD.ver)" data-scope="sd" data-tag="SD" data-price="SD <b>20만원~</b>" data-video="1LakRllg0bE">
         <div class="ph"><img src="work_sd.gif" alt="SD 미오브"><span class="tg">SD</span></div>
-        <div class="b"><div class="nm">Miove(SD.ver)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="b"><div class="nm">Miove(SD.ver)</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">SD <b>20만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="리나 레이나 님" data-scope="halfplus" data-tag="반신" data-price="반신 <b>42만원~</b>" data-video="itdtQLT0Pis">
         <div class="ph"><img src="work_lina.gif" alt="리나레이나"><span class="tg">반신</span></div>
-        <div class="b"><div class="nm">리나 레이나 님</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">반신 <b>42만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="b"><div class="nm">리나 레이나 님</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">반신 <b>42만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
       <div class="mv-wk" data-name="염소 소녀 (판매 모델)" data-scope="full" data-tag="전신" data-price="전신 <b>64만원~</b>" data-video="zM_-LtGsfJ8">
         <div class="ph"><img src="work_goat.gif" alt="염소 소녀"><span class="tg">전신</span></div>
-        <div class="b"><div class="nm">염소 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v">▶ 쇼케이스 보기</button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
+        <div class="b"><div class="nm">염소 소녀 (판매 모델)</div><div class="ac"><button type="button" class="v fm"><svg class="fmn" viewBox="-17 -17 34 34" aria-hidden="true"><defs><radialGradient id="fmng" cx="0" cy="0" r="16" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#bcd9fb"/><stop offset="1" stop-color="#8fbdf6"/></radialGradient></defs><g class="pt"><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(0)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(72)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(144)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(216)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/><ellipse cx="0" cy="-8.2" rx="6.2" ry="7.4" transform="rotate(288)" fill="url(#fmng)" stroke="#6f9fd6" stroke-width="1"/></g><circle r="5.4" fill="#f6d965" stroke="#e7b93a" stroke-width="1"/><path d="M-1.6,-2.8 L3,0 L-1.6,2.8Z" fill="#fff"/></svg><span>쇼케이스 보기</span></button><button type="button" class="q"><span class="pr">전신 <b>64만원~</b></span><span class="qt"><span>이 범위로 견적</span><i>→</i></span></button></div></div>
       </div>
     </div>
     <button type="button" class="mv-warr nx" aria-label="다음 모델">›</button>
@@ -862,11 +1004,13 @@
     </div>
     <div class="mv-tpanel" data-tab="expr">
       <p class="mv-tcap">캐릭터의 매력이 돋보이는 풍부한 표정 연출</p>
-      <div class="mv-gbox"><div class="mv-grid g22">
+      <div class="mv-gbox"><div class="mv-grid">
           <div class="mv-gif"><img src="expr_tear.gif" alt="눈물" loading="lazy"><span class="tag">눈물</span></div>
-          <div class="mv-gif"><img src="expr_angry.gif" alt="화남 + 정색" loading="lazy"><span class="tag">화남 + 정색</span></div>
           <div class="mv-gif"><img src="expr_shy.gif" alt="부끄러움 + 하트눈" loading="lazy"><span class="tag">부끄러움 + 하트눈</span></div>
-          <div class="mv-gif"><img src="expr_surprise.gif" alt="놀람" loading="lazy"><span class="tag">놀람</span></div>
+          <div class="mv-gif"><img src="expr_surprise.gif" alt="놀람 + 반짝 눈" loading="lazy"><span class="tag">놀람 + 반짝 눈</span></div>
+          <div class="mv-gif"><img src="expr_black.gif" alt="검은 눈 + 정색" loading="lazy"><span class="tag">검은 눈 + 정색</span></div>
+          <div class="mv-gif"><img src="expr_spiral.gif" alt="뱅글 눈" loading="lazy"><span class="tag">뱅글 눈</span></div>
+          <div class="mv-gif"><img src="expr_special.gif" alt="특수 눈" loading="lazy"><span class="tag">특수 눈</span></div>
         </div></div>
     </div>
     <div class="mv-tpanel" data-tab="vb">
@@ -880,10 +1024,14 @@
     </div>
     <div class="mv-tpanel" data-tab="prop">
       <p class="mv-tcap">캐릭터의 디테일을 살리는 소품 움직임</p>
-      <div class="mv-gbox"><div class="mv-grid">
+      <div class="mv-gbox"><div class="mv-grid g4">
           <div class="mv-gif"><img src="prop_glasses.gif" alt="안경" loading="lazy"><span class="tag">안경</span></div>
           <div class="mv-gif"><img src="prop_chain.gif" alt="허리 체인" loading="lazy"><span class="tag">허리 체인</span></div>
           <div class="mv-gif"><img src="prop_ribbon.gif" alt="리본" loading="lazy"><span class="tag">리본</span></div>
+          <div class="mv-gif"><img src="prop_ears.gif" alt="동물 귀" loading="lazy"><span class="tag">동물 귀</span></div>
+          <div class="mv-gif"><img src="prop_tail.gif" alt="꼬리" loading="lazy"><span class="tag">꼬리</span></div>
+          <div class="mv-gif"><img src="prop_controller.gif" alt="컨트롤러" loading="lazy"><span class="tag">컨트롤러</span></div>
+          <div class="mv-gif"><img src="prop_hairdeco.gif" alt="입체 머리장식" loading="lazy"><span class="tag">입체 머리장식</span></div>
         </div></div>
     </div>
     <div class="mv-tpanel" data-tab="body">
@@ -952,13 +1100,22 @@
   <!-- 모델 추가: mv-item 줄을 복사해 아래에 붙여넣기 / 판매 완료는 class="mv-item sold" 로 바꾸면 SOLD OUT 표시돼요 -->
   <section class="mv-card" id="mv-sale">
     <h2 class="mv-h">판매 중 모델</h2>
-    <p class="mv-desc">바로 사용 가능한 리깅 완성 모델이에요. 이미지에 마우스를 올리면(폰은 누르면) 포함된 기능이 보여요.</p>
-    <p class="mv-order">※ 왼쪽부터 최근에 작업한 순서예요.</p>
-    <!-- 포함 기능 바꾸기: 각 모델의 <dt>항목</dt><dd>내용</dd> 줄을 고치거나 복사해서 추가 -->
-    <div class="mv-sale">
-      <div class="mv-item"><div class="ph" tabindex="0"><img src="model2.png" alt="판매 모델 검은 머리 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 얼굴 그림자, 검은 눈동자, 홍조, 눈물, 뱅글 눈</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 X)</dd><dt>추가 포즈</dt><dd>책 든 팔</dd><dt>추가 소품</dt><dd>가방</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">검은 머리 소녀</div><div class="pr">850,000원<small>저작권 포함 1,000,000원</small></div></div></div>
-      <div class="mv-item"><div class="ph" tabindex="0"><img src="model1.png" alt="판매 모델 염소 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 반짝 눈, 얼굴 그림자(정색), 홍조</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 O)</dd><dt>추가 포즈</dt><dd>가깝게 다가오기, 양옆 발 콕콕</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">염소 소녀</div><div class="pr">1,400,000원</div></div></div>
+    <p class="mv-desc">바로 사용 가능한 리깅 완성 모델이에요. 위의 얼굴을 누르거나 옆으로 넘겨서 볼 수 있고, 이미지에 마우스를 올리면(폰은 누르면) 포함된 기능이 보여요.</p>
+    <details class="mv-sl-notes"><summary><span>ⓘ 가격 · 권리 안내</span><em><span class="o">펼치기</span><span class="c">접기</span></em></summary><ul>
+      <li>최근에 작업한 순서예요.</li>
+      <li><b>상업적 이용 포함</b> 가격은 굿즈 제작·기업 광고 등 <b>상업적 이용 권한</b>이 포함된 가격이에요. 저작권 양도와는 별개이며, 작업 원본 파일(.cmo3)은 저작권을 양도받으셔도 제공하지 않아요.</li>
+      <li>판매 모델은 <b>일러스트 + 리깅</b> 세트예요. <b>일러스트 저작권</b>은 일러스트레이터 작가님이 구매자에게 양도하는 권리이고, 리깅은 저작권 양도가 아닌 <b>상업적 이용 권한</b>만 추가돼요. 둘은 따로 선택하실 수 있어요.</li>
+    </ul></details>
+    <div class="mv-sl">
+      <div class="mv-sl-tabs" role="tablist"></div>
+      <div class="mv-sl-view"><button type="button" class="mv-sl-nav p" aria-label="이전 모델">‹</button><div class="mv-sl-win"><div class="mv-sl-track">
+      <div class="mv-sl-item" data-face="face_husky.png"><div class="ph" tabindex="0"><img src="model3.png" alt="판매 모델 허스키 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 반짝 눈, 얼굴 그림자, 검은 눈동자, 홍조</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 X)</dd><dt>추가 포즈</dt><dd>게임기 든 팔 (컨트롤러·키보드 연동 O)</dd><dt>추가 소품</dt><dd>재킷 ON/OFF</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">허스키 소녀</div><div class="cr"><span class="cl">일러스트</span><b>GYU 작가님</b><a class="go" href="https://artmug.kr/index.php?channel=view&amp;uid=60825" target="_blank" rel="noopener">작가님 페이지 ↗</a></div><div class="pr"><span class="pl">기본가</span>2,300,000원</div><div class="pr2">권리 모두 포함 시 <b>2,900,000원</b></div><div class="ptb"><div class="r h"><span></span><span>기본</span><span>권리 포함</span></div><div class="r"><span class="lb">일러스트</span><span class="v">1,300,000원</span><span class="v up"><i>저작권</i>1,600,000원</span></div><div class="r"><span class="lb">리깅</span><span class="v">1,000,000원</span><span class="v up"><i>상업적 이용</i>1,300,000원</span></div><div class="r t"><span class="lb">합계</span><span class="v">2,300,000원</span><span class="v">2,900,000원</span></div></div></div></div>
+      <div class="mv-sl-item" data-face="face_black.png"><div class="ph" tabindex="0"><img src="model2.png" alt="판매 모델 검은 머리 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 얼굴 그림자, 검은 눈동자, 홍조, 눈물, 뱅글 눈</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 X)</dd><dt>추가 포즈</dt><dd>책 든 팔</dd><dt>추가 소품</dt><dd>가방</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">검은 머리 소녀</div><div class="cr"><span class="cl">일러스트</span><b>흐뉴 작가님</b><a class="go" href="https://artmug.kr/index.php?channel=view&amp;uid=61699" target="_blank" rel="noopener">작가님 페이지 ↗</a></div><div class="pr"><span class="pl">기본가</span>850,000원</div><div class="pr2">권리 모두 포함 시 <b>1,000,000원</b></div><div class="ptb"><div class="r h"><span></span><span>기본</span><span>권리 포함</span></div><div class="r"><span class="lb">일러스트</span><span class="v">450,000원</span><span class="v up"><i>저작권</i>500,000원</span></div><div class="r"><span class="lb">리깅</span><span class="v">400,000원</span><span class="v up"><i>상업적 이용</i>500,000원</span></div><div class="r t"><span class="lb">합계</span><span class="v">850,000원</span><span class="v">1,000,000원</span></div></div></div></div>
+      <div class="mv-sl-item" data-face="face_goat.png"><div class="ph" tabindex="0"><img src="model1.png" alt="판매 모델 염소 소녀"><span class="bdg">판매 중</span><div class="spec"><div class="st">✓ 포함된 기능</div><dl><dt>표정</dt><dd>하트 눈, 반짝 눈, 얼굴 그림자(정색), 홍조</dd><dt>VBridger</dt><dd>포함 (혀 내밀기 O)</dd><dt>추가 포즈</dt><dd>가깝게 다가오기, 양옆 발 콕콕</dd></dl></div><span class="hint">포함 기능 보기</span></div><div class="info"><div class="nm">염소 소녀</div><div class="cr"><span class="cl">일러스트</span><b>Chavi 작가님</b><a class="go" href="https://artmug.kr/index.php?channel=view&amp;uid=57144" target="_blank" rel="noopener">작가님 페이지 ↗</a></div><div class="pr"><span class="pl">기본가</span>1,300,000원</div><div class="pr2">권리 모두 포함 시 <b>1,400,000원</b></div><div class="ptb"><div class="r h"><span></span><span>기본</span><span>권리 포함</span></div><div class="r"><span class="lb">일러스트</span><span class="v base">600,000원<i>저작권 기본 포함</i></span><span class="v">600,000원</span></div><div class="r"><span class="lb">리깅</span><span class="v">700,000원</span><span class="v up"><i>상업적 이용</i>800,000원</span></div><div class="r t"><span class="lb">합계</span><span class="v">1,300,000원</span><span class="v">1,400,000원</span></div></div></div></div>
+      </div></div><button type="button" class="mv-sl-nav n" aria-label="다음 모델">›</button></div>
+      <div class="mv-sl-dots"></div>
     </div>
+    <!-- 판매 모델 추가: mv-sl-item 줄 하나 복사 → 이미지/이름/가격/기능 수정. 얼굴 탭 이미지는 data-face (없으면 모델 이미지 윗부분 자동 사용) -->
     <div class="mv-buy">💌 <b>구매를 희망하시면 문의 남겨주세요!</b> 원하시는 모델 이름을 함께 적어주시면 빠르게 안내드릴게요.</div>
   </section>
 
@@ -1002,14 +1159,17 @@
         <li>안내 기간보다 작업이 일찍 마무리될 경우, 바로 전달드립니다.</li>
       </ul></div></details>
 
-    <details class="mv-acc" name="mv-notice"><summary><span class="q">2</span>작업물 공개 관련<span class="ic"></span></summary>
+    <details class="mv-acc" name="mv-notice"><summary><span class="q">2</span>작업물 공개 및 저작권<span class="ic"></span></summary>
       <div class="bd"><ul>
-        <li>리깅 결과물의 저작권은 작가 본인(Miove)에게 귀속됩니다.</li>
+        <li>리깅 결과물의 저작권은 작가 본인(Miove)에게 귀속됩니다. (저작권 양도 시 제외)</li>
         <li>작업물 완성 전, 공유해 드린 과정은 외부 유출이 금지됩니다.</li>
         <li>비공개 미신청 시, 작업 과정 및 완성본이 작가의 SNS/포트폴리오/쇼케이스에 샘플로 사용될 수 있습니다. <b>비공개 신청 시 3개월까지 무료</b>이며, 그 이후 추가금(5만원)이 발생합니다. 방송 데뷔 일정 등 단기 비공개를 희망하시면 사전 문의 바랍니다.</li>
         <li>의뢰자는 완성된 모델을 개인 방송 · 영상 콘텐츠 · SNS 등에서 자유롭게 사용 가능합니다.</li>
         <li>사전 문의 없이 모델 리깅 자체를 활용한 굿즈 제작, 기업 광고 출연 등의 상업적 사업 진행을 금지합니다. (상업적 이용 추가금 300,000원)</li>
         <li>완성된 작업물의 재판매, 양도를 원하실 경우 작가 본인(Miove)에게 허락을 구하셔야 합니다.</li>
+        <li><b>저작권(저작재산권) 양도는 별도 문의</b> 부탁드립니다. 작업 규모와 용도에 따라 가격을 안내드리며, 양도 시 저작재산권 양도 계약서를 작성합니다. 작업 완료 후에도 문의 가능합니다.</li>
+        <li>저작권을 양도받으셔도 작가 표기 등 <b>저작인격권은 양도되지 않으며</b>, 포트폴리오 사용 범위는 계약 시 함께 정합니다.</li>
+        <li>작업 원본 파일(<b>.cmo3</b>)은 기술 및 노하우 보호를 위해 <b>저작권을 양도받으셔도 제공하지 않습니다.</b> 방송용 모델 파일(.moc3)은 기본으로 전달됩니다.</li>
       </ul></div></details>
 
     <details class="mv-acc" name="mv-notice"><summary><span class="q">3</span>캐릭터 문의 가능 범위<span class="ic"></span></summary>
@@ -1031,7 +1191,7 @@
     <details class="mv-acc" name="mv-notice"><summary><span class="q">5</span>필요 프로그램 및 제공 파일 안내<span class="ic"></span></summary>
       <div class="bd"><ul>
         <li>iPhone 기준으로 작업하며, VTube Studio + VBridger를 사용합니다. VBridger는 페이셜 캡처 기능이 탑재된 iPhone 기종만 가능합니다. 프로그램 사용 및 세팅에 도움이 필요하시면 추가 안내드립니다.</li>
-        <li>최종 제공 파일은 VTube Studio 구동용 파일 위주이며, 리깅 수정이 가능한 원본 파일(.cmo3)은 제공하지 않습니다.</li>
+        <li>최종 제공 파일은 VTube Studio 구동용 파일 위주이며, 리깅 수정이 가능한 원본 파일(.cmo3)은 <b>저작권을 양도받으셔도 제공하지 않습니다.</b></li>
       </ul></div></details>
 
     <details class="mv-acc" name="mv-notice"><summary><span class="q">6</span>컨펌 및 연락 방식<span class="ic"></span></summary>
@@ -1528,11 +1688,11 @@
   })();
 
   /* 판매 모델: 폰에서는 눌러서 포함 기능 보기 */
-  $$('.mv-item .ph').forEach(function(ph){
+  $$('.mv-item .ph, .mv-sl-item .ph').forEach(function(ph){
     if(!ph.querySelector('.spec')) return;
     ph.addEventListener('click',function(){
       var on=!ph.classList.contains('show');
-      $$('.mv-item .ph.show').forEach(function(o){o.classList.remove('show');});
+      $$('.mv-item .ph.show, .mv-sl-item .ph.show').forEach(function(o){o.classList.remove('show');});
       if(on) ph.classList.add('show');
     });
   });
@@ -1718,6 +1878,48 @@
       if(e.target.closest('.tg')){ nav.classList.toggle('open'); layout(); }
     });
   }
+})();
+
+/* ===== 판매 모델 슬라이드 ===== */
+(function(){
+  var root=document.querySelector('#mv .mv-sl'); if(!root) return;
+  var track=root.querySelector('.mv-sl-track'), items=[].slice.call(root.querySelectorAll('.mv-sl-item'));
+  var tabs=root.querySelector('.mv-sl-tabs'), dots=root.querySelector('.mv-sl-dots'), cur=0;
+  items.forEach(function(it,i){
+    var img=it.querySelector('.ph img'), nm=it.querySelector('.nm');
+    var face=it.getAttribute('data-face');
+    var b=document.createElement('button'); b.type='button'; b.className='mv-sl-tab'; b.setAttribute('role','tab');
+    var fc=document.createElement('span'); fc.className='fc';
+    var fi=document.createElement('img'); fi.alt='';
+    var tries=0;
+    fi.onerror=function(){ tries++; if(tries===1&&face&&img){ fi.className=''; fi.src=img.getAttribute('src'); } else { fi.onerror=null; fi.style.visibility='hidden'; } };
+    if(face){ fi.className='face'; fi.src=face; } else if(img){ tries=1; fi.src=img.getAttribute('src'); }
+    fc.appendChild(fi);
+    var tn=document.createElement('span'); tn.className='tn'; tn.innerHTML=nm?nm.innerHTML:'';
+    b.appendChild(fc); b.appendChild(tn);
+    b.addEventListener('click',function(){ go(i); });
+    tabs.appendChild(b);
+    var d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label',(i+1)+'');
+    d.addEventListener('click',function(){ go(i); }); dots.appendChild(d);
+    if(img) img.addEventListener('error',function(){ img.style.display='none'; });
+  });
+  function go(i){
+    cur=(i+items.length)%items.length;
+    track.style.transform='translateX('+(-100*cur)+'%)';
+    [].forEach.call(tabs.children,function(t,k){ t.classList.toggle('on',k===cur); t.setAttribute('aria-selected',k===cur); });
+    [].forEach.call(dots.children,function(t,k){ t.classList.toggle('on',k===cur); });
+    fit();
+  }
+  function fit(){ var w=root.querySelector('.mv-sl-win'); if(w&&items[cur]) w.style.height=items[cur].offsetHeight+'px'; }
+  window.addEventListener('resize',fit); [].forEach.call(root.querySelectorAll('img'),function(im){ im.addEventListener('load',fit); });
+  root.querySelector('.mv-sl-nav.p').addEventListener('click',function(){ go(cur-1); });
+  root.querySelector('.mv-sl-nav.n').addEventListener('click',function(){ go(cur+1); });
+  var win=root.querySelector('.mv-sl-win'), sx=null, sy=0;
+  win.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  win.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1)); sx=null; });
+  // 언어 바뀌면 탭 이름 다시 복사
+  new MutationObserver(function(){ items.forEach(function(it,k){ var n=it.querySelector('.nm'), t=tabs.children[k]&&tabs.children[k].querySelector('.tn'); if(n&&t&&t.innerHTML!==n.innerHTML) t.innerHTML=n.innerHTML; }); }).observe(track,{subtree:true,childList:true,characterData:true});
+  go(0);
 })();
 </script>
 
