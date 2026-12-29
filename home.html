@@ -1852,6 +1852,7 @@ var J={"ko": {"months": ["12월", "1월", "2월", "3월"], "full": "예약 마�
     var fi=document.createElement('img'); fi.alt='';
     var tries=0;
     fi.onerror=function(){ tries++; if(tries===1&&face&&img){ fi.className=''; fi.src=img.getAttribute('src'); } else { fi.onerror=null; fi.style.visibility='hidden'; } };
+    if(face && img){ try{ face=new URL(face, img.src).href; }catch(e){} }
     if(face){ fi.className='face'; fi.src=face; } else if(img){ tries=1; fi.src=img.getAttribute('src'); }
     fc.appendChild(fi);
     var tn=document.createElement('span'); tn.className='tn'; tn.innerHTML=nm?nm.innerHTML:'';
